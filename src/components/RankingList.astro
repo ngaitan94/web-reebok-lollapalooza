@@ -1,0 +1,78 @@
+---
+import rankingData from '../data/rankingdata.json';
+---
+
+
+<ol class="ranking-list">
+    {
+    rankingData.map((ranking) => 
+        <li class="item">
+            <p class="pos">
+                {ranking.position}
+            </p>
+
+            <p class="name">
+                {ranking.name}
+            </p>
+
+            <p class="total">
+                {ranking.position == rankingData.length ? `$${ranking.total}` : null}
+            </p>
+
+            <img class="img" src="/assets/logo.svg" alt="Reebok" />
+        </li>
+    )
+    }
+</ol>
+
+
+<style>
+    .ranking-list {
+        width: 100%;
+        max-width: 820px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+    }
+
+    .ranking-list .item {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--color-primary);
+        padding: 1.5rem 1rem;
+    }
+
+    .ranking-list .item:last-child {
+        border-bottom: none;
+    }
+
+    .ranking-list .item p {
+        font-size: 1.2rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: var(--color-primary);
+    }
+
+    .ranking-list .item .pos {
+        width: 3ch;
+        color: var(--color-secondary);
+    }
+
+    .ranking-list .item .name {
+        width: 100%;
+    }
+
+    .ranking-list .item .total {
+        width: 10ch;
+        color: var(--color-dark-grey);
+        text-align: right;
+        margin-right: var(--gap-medium);
+    }
+
+    .ranking-list .item .img {
+        width: 2.5rem;
+    }
+</style>

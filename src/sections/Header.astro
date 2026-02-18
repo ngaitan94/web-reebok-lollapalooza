@@ -1,0 +1,61 @@
+---
+import Brand from '../components/Brand.astro';
+import Navbar from '../components/Navbar.astro';
+---
+
+<header class="header">
+    <div class="wrapper main-wrapper">
+        <Brand clase="no-desktop" src="/assets/logo.svg" href="#inicio" />
+        <Navbar />
+    </div>
+</header>
+
+<style>
+    .header {
+        width: 100%;
+        background-color: transparent;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: var(--menu-layer);
+        transition: var(--transition);
+    }
+
+    .header.active {
+        background-color: var(--color-background);
+    }
+
+    .header .wrapper {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--gap-large);
+        padding: 1rem;
+    }
+
+    @media only screen and (max-width: 768px) {
+        .header {
+           background-color: var(--color-background);
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const header = document.querySelector('.header');
+        const umbral = 10;
+
+        function changeColorHeader() {
+            if (window.scrollY > umbral) {
+                header?.classList.add('active');
+            } else {
+                header?.classList.remove('active');
+            }
+        }
+
+        // Agrega el evento de desplazamiento
+        window.addEventListener('scroll', changeColorHeader);
+    })
+</script>

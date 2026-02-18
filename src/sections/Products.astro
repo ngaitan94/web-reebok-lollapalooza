@@ -1,0 +1,40 @@
+---
+import ProductSlider from "../components/ProductSlider.astro";
+import Separator from "../components/Separator.astro";
+
+import productsliders from '../data/productsliders.json';
+---
+
+<section class="products" id="zapatillas">
+    <div class="wrapper main-wrapper">
+        <p class="text">Clásico es concursar</p>
+
+        <ProductSlider slides={productsliders} />
+        <Separator height="6em" />
+    </div>
+</section>
+
+<style>
+    .products {
+        width: 100%;
+    }
+
+    .products .wrapper {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: var(--gap-large);
+    }
+
+    .products .wrapper .text {
+        text-align: center;
+        font-size: 1.5rem;
+        font-weight: 300;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--color-primary);
+        margin-bottom: 4rem;
+    }
+</style>

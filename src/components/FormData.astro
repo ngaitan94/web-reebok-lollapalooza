@@ -1,0 +1,376 @@
+---
+
+---
+
+<form
+  method="post"
+  class="lg:max-w-[800px] w-full flex flex-col justify-center items-center px-4 py-[5em]"
+  action="/app/conn.php"
+  enctype="multipart/form-data"
+>
+  <div class="w-full block pb-2">
+    <div
+      class="mt-4 rounded-2xl shadow-sm ring-1 ring-inset ring-[#0a223e] focus-within:ring-1 focus-within:ring-inset focus-within:ring-[#0a223e]"
+    >
+      <input
+        type="text"
+        name="input-nombre"
+        id="input-nombre"
+        autocomplete="off"
+        class="w-full placeholder:font-bold rounded-2xl border-0 bg-transparent py-[0.8em] pl-4 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
+        placeholder="NOMBRE"
+        maxlength="50"
+        minlength="1"
+        required
+      />
+    </div>
+  </div>
+
+  <div class="w-full block pb-2">
+    <div
+      class="mt-4 rounded-2xl shadow-sm ring-1 ring-inset ring-[#0a223e] focus-within:ring-1 focus-within:ring-inset focus-within:ring-[#0a223e]"
+    >
+      <input
+        type="text"
+        name="input-apellido"
+        id="input-apellido"
+        autocomplete="off"
+        class="w-full placeholder:font-bold rounded-2xl border-0 bg-transparent py-[0.8em] pl-4 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
+        placeholder="APELLIDO"
+        maxlength="100"
+        minlength="1"
+        required
+      />
+    </div>
+  </div>
+
+  <div class="w-full block pb-2">
+    <div
+      class="mt-4 rounded-2xl shadow-sm ring-1 ring-inset ring-[#0a223e] focus-within:ring-1 focus-within:ring-inset focus-within:ring-[#0a223e]"
+    >
+      <input
+        type="text"
+        name="input-rut"
+        id="input-rut"
+        autocomplete="off"
+        class="w-full placeholder:font-bold rounded-2xl border-0 bg-transparent py-[0.8em] pl-4 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
+        placeholder="xxxxxxxx-x"
+        pattern="^[0-9]{1,8}[-][0-9kK]{1}$"
+        maxlength="10"
+        minlength="9"
+        required
+      />
+    </div>
+  </div>
+
+  <div class="w-full block pb-2">
+    <div
+      class="mt-4 rounded-2xl shadow-sm ring-1 ring-inset ring-[#0a223e] focus-within:ring-1 focus-within:ring-inset focus-within:ring-[#0a223e]"
+    >
+      <input
+        type="email"
+        pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$"
+        name="input-email"
+        id="input-email"
+        autocomplete="off"
+        class="w-full placeholder:font-bold rounded-2xl border-0 bg-transparent py-[0.8em] pl-4 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
+        placeholder="CORREO"
+        required
+      />
+    </div>
+  </div>
+
+  <div class="w-full block pb-2">
+    <div
+      class="mt-4 rounded-2xl shadow-sm ring-1 ring-inset ring-[#0a223e] focus-within:ring-1 focus-within:ring-inset focus-within:ring-[#0a223e]"
+    >
+      <input
+        type="tel"
+        pattern="^[0-9]+"
+        name="input-telefono"
+        id="input-telefono"
+        autocomplete="off"
+        class="w-full placeholder:font-bold rounded-2xl border-0 bg-transparent py-[0.8em] pl-4 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
+        placeholder="NÚMERO DE CONTACTO"
+        required
+      />
+    </div>
+  </div>
+  <div class="w-full block pb-2">
+    <div
+      class="mt-4 rounded-2xl shadow-sm ring-1 ring-inset ring-[#0a223e] focus-within:ring-1 focus-within:ring-inset focus-within:ring-[#0a223e]"
+    >
+      <input
+        type="number"
+        pattern="^[0-9]+"
+        name="input-serial"
+        id="input-serial"
+        autocomplete="off"
+        class="w-full placeholder:font-bold rounded-2xl border-0 bg-transparent py-[0.8em] pl-4 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
+        placeholder="NÚMERO DE BOLETA"
+        maxlength="10"
+        minlength="5"
+        required
+      />
+    </div>
+  </div>
+
+  <div class="w-full block pb-2">
+    <div
+      class="mt-4 rounded-2xl shadow-sm ring-1 ring-inset ring-[#0a223e] focus-within:ring-1 focus-within:ring-inset focus-within:ring-[#0a223e]"
+    >
+      <input
+        type="number"
+        pattern="^[0-9]+"
+        name="input-total"
+        id="input-total"
+        autocomplete="off"
+        class="w-full placeholder:font-bold rounded-2xl border-0 bg-transparent py-[0.8em] pl-4 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
+        placeholder="MONTO BOLETA"
+        minlength="1"
+        required
+      />
+    </div>
+  </div>
+
+  <div class="w-full block pb-2">
+    <div class="flex items-center mb-4">
+      <label
+        class="flex items-center cursor-pointer relative"
+        for="input-legal"
+      >
+        <input
+          type="checkbox"
+          class="peer h-5 w-5 bg-slate-400 cursor-pointer transition-all appearance-none rounded shadow hover:shadow-md border border-slate-400 checked:bg-slate-800 checked:border-slate-800"
+          id="input-legal"
+          required
+        />
+        <span
+          class="absolute text-white opacity-0 peer-checked:opacity-100 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-3.5 w-3.5"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+            stroke="currentColor"
+            stroke-width="1"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+              clip-rule="evenodd"></path>
+          </svg>
+        </span>
+      </label>
+      <label
+        class="cursor-pointer ml-2 text-slate-600 text-sm"
+        for="input-legal"
+      >
+        Politica privacidad TODO
+      </label>
+    </div>
+  </div>
+
+  <div class="w-full block pb-2">
+    <div class="flex flex-col lg:flex-row lg:justify-between items-center">
+      <div
+        class="w-full lg:w-auto mt-2 flex justify-center rounded-2xl border border-solid border-[#0a223e] px-6 py-10"
+      >
+        <div class="text-center">
+          <label for="input-foto" class="cursor-pointer">
+            <svg
+              id="Capa_2"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 94.66 107.08"
+              class="h-16 w-24 aspec-video object-cover"
+            >
+              <defs>
+                <style>
+                  .cls-1 {
+                    font-family: NeuePlak-ExtendedBlack, "Neue Plak";
+                    font-size: 17.53px;
+                    font-weight: 800;
+                  }
+
+                  .cls-1,
+                  .cls-2 {
+                    fill: #c4c4c4;
+                  }
+
+                  .cls-3 {
+                    letter-spacing: -0.03em;
+                  }
+
+                  .cls-4 {
+                    letter-spacing: -0.03em;
+                  }
+
+                  .cls-5 {
+                    letter-spacing: -0.03em;
+                  }
+
+                  .cls-6 {
+                    letter-spacing: -0.04em;
+                  }
+
+                  .cls-7 {
+                    letter-spacing: -0.03em;
+                  }
+
+                  .cls-8 {
+                    letter-spacing: -0.11em;
+                  }
+
+                  .cls-9 {
+                    letter-spacing: -0.03em;
+                  }
+                </style>
+              </defs>
+              <g id="_x30_4_-_FORMULARIO">
+                <g>
+                  <text class="cls-1" transform="translate(9.17 87.97)"
+                    ><tspan class="cls-7" x="0" y="0">F</tspan><tspan
+                      class="cls-6"
+                      x="9.08"
+                      y="0">OT</tspan
+                    ><tspan class="cls-5" x="33.01" y="0">O </tspan><tspan
+                      class="cls-3"
+                      x="50.9"
+                      y="0">D</tspan
+                    ><tspan class="cls-9" x="64.87" y="0">E</tspan><tspan
+                      class="cls-9"
+                      x="-9.17"
+                      y="15.2"
+                      >TU
+                    </tspan><tspan class="cls-4" x="16.8" y="15.2">B</tspan
+                    ><tspan class="cls-3" x="28.81" y="15.2">O</tspan><tspan
+                      class="cls-9"
+                      x="43.6"
+                      y="15.2">L</tspan
+                    ><tspan class="cls-4" x="51.76" y="15.2">E</tspan><tspan
+                      class="cls-8"
+                      x="62.47"
+                      y="15.2">T</tspan
+                    ><tspan class="cls-9" x="70.71" y="15.2">A</tspan></text
+                  >
+                  <path
+                    class="cls-2"
+                    d="M78.25,15.46h-13.18l-2.59-10.32C61.73,2.12,59.02,0,55.91,0h-17.16c-3.11,0-5.82,2.12-6.57,5.14l-2.59,10.32h-13.18c-3.73.02-6.74,3.04-6.76,6.76v38.65c.02,3.73,3.04,6.74,6.76,6.76h61.83c3.73-.02,6.74-3.04,6.76-6.76V22.22c-.02-3.73-3.04-6.74-6.76-6.76ZM37.82,6.53c.12-.42.49-.72.93-.73h17.16c.44.02.81.31.93.73l2.09,8.93h-23.19l2.09-8.93ZM79.21,60.87c0,.53-.43.97-.97.97H16.41c-.53,0-.97-.43-.97-.97V22.22c0-.53.43-.97.97-.97h61.83c.53,0,.97.43.97.97v38.65ZM47.33,27.05c-8,0-14.49,6.49-14.49,14.49s6.49,14.49,14.49,14.49,14.49-6.49,14.49-14.49-6.49-14.49-14.49-14.49ZM47.33,50.24c-4.8,0-8.7-3.89-8.7-8.7s3.89-8.7,8.7-8.7,8.7,3.89,8.7,8.7-3.89,8.7-8.7,8.7h0Z"
+                  ></path>
+                </g>
+              </g>
+            </svg>
+            <input
+              id="input-foto"
+              name="input-foto"
+              type="file"
+              accept=".png, .jpg, .jpeg"
+              class="sr-only"
+              required
+            />
+          </label>
+        </div>
+      </div>
+
+      <button
+        type="submit"
+        class="rounded-2xl cursor-pointer bg-[#002340] px-16 my-4 lg:my-0 text-[1.5em] lg:text-[2.5em] font-bold text-[#d8d8d9] shadow-sm hover:bg-[#002340] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#002340]"
+        >ENVIAR</button
+      >
+    </div>
+  </div>
+</form>
+
+<script>
+  // Función para validar el RUT en JavaScript
+  function validarRut(rut: any) {
+    const rutPattern = /^[0-9]{1,8}[-][0-9kK]{1}$/;
+    if (!rutPattern.test(rut)) return false;
+
+    const [numero, verificador] = rut.split("-");
+    let factor = 2,
+      suma = 0;
+
+    for (let i = numero.length - 1; i >= 0; i--) {
+      suma += factor * parseInt(numero[i]);
+      factor = factor === 7 ? 2 : factor + 1;
+    }
+
+    const dv = 11 - (suma % 11);
+    const dvStr = dv === 11 ? "0" : dv === 10 ? "k" : dv.toString();
+    return verificador.toLowerCase() === dvStr;
+  }
+
+  // Validar archivo de imagen
+  function validarArchivo(archivo: any) {
+    const tiposPermitidos = ["image/jpeg", "image/png", "image/jpg"];
+    if (!archivo || !tiposPermitidos.includes(archivo.type)) {
+      return false;
+    }
+    return true;
+  }
+
+  // Función para validar el formulario antes del envío
+  function validarFormulario(event: any) {
+    event.preventDefault(); // Evitar que el formulario se envíe inmediatamente
+
+    const nombre = (
+      document.querySelector("#input-nombre") as HTMLInputElement
+    ).value.trim();
+    const apellido = (
+      document.querySelector("#input-apellido") as HTMLInputElement
+    ).value.trim();
+    const rut = (
+      document.querySelector("#input-rut") as HTMLInputElement
+    ).value.trim();
+    const telefono = (
+      document.querySelector("#input-telefono") as HTMLInputElement
+    ).value.trim();
+    const email = (
+      document.querySelector("#input-email") as HTMLInputElement
+    ).value.trim();
+    const total = (
+      document.querySelector("#input-total") as HTMLInputElement
+    ).value.trim();
+    const serial = (
+      document.querySelector("#input-serial") as HTMLInputElement
+    ).value.trim();
+    const foto = (document.querySelector("#input-foto") as HTMLInputElement)
+      .files![0];
+
+    let errores = [];
+
+    // Validaciones de los campos
+    if (!nombre) errores.push("El nombre es obligatorio.");
+    if (!apellido) errores.push("El apellido es obligatorio.");
+    if (!validarRut(rut)) errores.push("El RUT no es válido.");
+
+    const telefonoPattern = /^(\+?56)?(\s?)(0?9)(\s?)[98765432]\d{7}$/;
+    if (!telefonoPattern.test(telefono))
+      errores.push("El teléfono no es válido.");
+
+    const emailPattern = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$/;
+    if (!emailPattern.test(email)) errores.push("El correo no es válido.");
+
+    const totalParse = parseInt(total, 10);
+    if (isNaN(totalParse) || totalParse <= 0)
+      errores.push("El monto debe ser un número positivo.");
+    const serialParse = parseInt(serial, 10);
+    if (isNaN(serialParse)) errores.push("El serial debe ser un número.");
+
+    if (!validarArchivo(foto))
+      errores.push("Debes subir una foto válida (JPEG o PNG).");
+
+    // Mostrar errores o enviar el formulario si todo es válido
+    if (errores.length > 0) {
+      alert("Errores:\n" + errores.join("\n"));
+    } else {
+      document.forms[0].submit(); // Enviar el formulario si no hay errores
+    }
+  }
+
+  // Asignar la función al botón de enviar el formulario
+  const formulario = document.querySelector("form");
+  formulario!.addEventListener("submit", validarFormulario);
+</script>

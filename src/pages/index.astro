@@ -1,0 +1,74 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Form from '../sections/Form.astro';
+import Decoration from '../sections/Decoration.astro';
+import Farewell from '../sections/Farewell.astro';
+import Hero from '../sections/Hero.astro';
+import Products from '../sections/Products.astro';
+import Ranking from '../sections/Ranking.astro';
+import Tickets from '../sections/Tickets.astro';
+import Modal from '../components/Modal.astro';
+
+// import { db, Clientes } from 'astro:db';
+
+// if (Astro.request.method === 'POST') {
+//     const formData = await Astro.request.formData();
+//     const inputNombre = formData.get('input-nombre');
+//     const inputApellido = formData.get('input-apellido');
+//     const inputRut = formData.get('input-rut');
+//     const inputTelefono = formData.get('input-telefono');
+//     const inputEmail = formData.get('input-email');
+//     const inputTotal = formData.get('input-total');
+//     const inputSerial = formData.get('input-serial');
+//     //const inputFoto = formData.get('input-foto');
+
+//     if (typeof inputNombre === 'string' &&
+//         typeof inputApellido === 'string' &&
+//         typeof inputRut === 'string' &&
+//         typeof inputTelefono === 'string' &&
+//         typeof inputEmail === 'string' &&
+//         typeof inputTotal === 'string' &&
+//         typeof inputSerial === 'string'
+//         //typeof inputFoto === 'string'
+//     ) {
+//         await db.insert(Clientes).values({
+//             nombre: inputNombre,
+//             apellido: inputApellido,
+//             rut: inputRut,
+//             telefono: inputTelefono,
+//             email: inputEmail,
+//             total: inputTotal,
+//             serial: inputSerial,
+//             //foto: inputSerial,
+//         });
+//     }
+// }
+
+// const clientes = await db.select().from(Clientes);
+---
+
+<Layout title="Reebok Chile 2024">
+  <Hero />
+	<Decoration />
+	<Form />
+  <!-- <Tickets /> -->
+	<Ranking />
+  <!-- {
+    clientes.map(({ nombre, apellido, rut, telefono, email, total, serial }) => (
+    <article>
+      <p><?php echo "esto es php" ?></p>
+      <p>{nombre}</p>
+      <p>{apellido}</p>
+      <p>{rut}</p>
+      <p>{telefono}</p>
+      <p>{email}</p>
+      <p>{total}</p>
+      <p>{serial}</p>
+      {/* <p>{foto}</p> */}
+      </article>
+      ))
+      } -->
+    <Products />
+    <Farewell />
+    <Modal />
+</Layout>

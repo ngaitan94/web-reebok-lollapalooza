@@ -1,0 +1,562 @@
+---
+
+---
+
+<form
+  method="POST"
+  action="/app/conn.php"
+  class="form-data"
+  id="contact-form"
+  enctype="multipart/form-data"
+>
+  <div class="field">
+    <label for="input-nombre">Nombre*</label>
+    <input
+      id="input-nombre"
+      type="text"
+      name="input-nombre"
+      autocomplete="off"
+      placeholder="Tu nombre"
+      required
+    />
+    <small class="message">Mensaje de error</small>
+  </div>
+
+  <div class="field">
+    <label for="input-apellido">Apellido*</label>
+    <input
+      id="input-apellido"
+      type="text"
+      name="input-apellido"
+      autocomplete="off"
+      placeholder="Tu apellido"
+      required
+    />
+    <small class="message">Mensaje de error</small>
+  </div>
+
+  <div class="field">
+    <label for="input-rut">RUT*</label>
+    <input
+      id="input-rut"
+      type="text"
+      name="input-rut"
+      autocomplete="off"
+      pattern="^[0-9]{1,8}[-][0-9kK]{1}$"
+      maxlength="10"
+      minlength="9"
+      placeholder="12345678-K (Con guión)"
+      required
+    />
+    <small class="message">Mensaje de error</small>
+  </div>
+
+  <div class="field">
+    <label for="input-telefono">Teléfono*</label>
+    <input
+      id="input-telefono"
+      type="text"
+      name="input-telefono"
+      autocomplete="off"
+      pattern="/^(\+?56)?(\s?)(0?9)(\s?)[98765432]\d{7}$/"
+      placeholder="56999999999"
+      required
+    />
+    <small class="message">Mensaje de error</small>
+  </div>
+
+  <div class="field">
+    <label for="input-email">Email*</label>
+    <input
+      id="input-email"
+      type="text"
+      name="input-email"
+      autocomplete="off"
+      pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$"
+      placeholder="Tu correo"
+      required
+    />
+    <small class="message">Mensaje de error</small>
+  </div>
+
+  <div class="field">
+    <label for="input-total">Monto boleta*</label>
+    <input
+      id="input-total"
+      type="text"
+      name="input-total"
+      autocomplete="off"
+      pattern="^[0-9]+"
+      placeholder="75990"
+      required
+    />
+    <small class="message">Mensaje de error</small>
+  </div>
+
+  <div class="field">
+    <label for="input-vendedor">Nombre vendedor*</label>
+    <input
+      id="input-vendedor"
+      type="text"
+      name="input-vendedor"
+      autocomplete="off"
+      placeholder="Nombre del vendedor"
+      required
+    />
+    <small class="message">Mensaje de error</small>
+  </div>
+
+  <div class="field">
+    <label for="input-tienda">Selecciona una tienda Reebok:</label>
+    <select id="input-tienda" name="input-tienda" class="input-select">
+      <option value="" disabled selected>Selecciona una tienda</option>
+      <option value="Reebok Store Concepcion, Plaza Trebol">Reebok Store Concepcion, Plaza Trebol</option>
+      <option value="Reebok Store Santiago, Arauco Maipu">Reebok Store Santiago, Arauco Maipu</option>
+      <option value="Reebok Store Santiago, Costanera Center">Reebok Store Santiago, Costanera Center</option>
+      <option value="Reebok Store Santiago, Parque Arauco">Reebok Store Santiago, Parque Arauco</option>
+      <option value="Reebok Store Santiago, Plaza Vespucio">Reebok Store Santiago, Plaza Vespucio</option>
+      <option value="Reebok Store Viña del Mar, Marina Arauco">Reebok Store Viña del Mar, Marina Arauco</option>
+      <option value="Rebook Store Santiago, Easton Mall">Rebook Store Santiago, Easton Mall</option>
+      <option value="Rebook Store Temuco, Easton Mall">Rebook Store Temuco, Easton Mall</option>
+      <option value="Reebok Mall Patio Maipu">Reebok Mall Patio Maipu</option>
+      <option value="Reebok Mall Barrio Independencia">Reebok Mall Barrio Independencia</option>
+      <option value="Reebok Buenaventura">Reebok Buenaventura</option>
+      <option value="Reebok Mall Mirador Concepcion">Reebok Mall Mirador Concepcion</option>
+      <option value="Reebok Mall Plaza Los Dominicos">Reebok Mall Plaza Los Dominicos</option>
+      <option value="Reebok Store Antofagasta, Plaza Antofagasta">Reebok Store Antofagasta, Plaza Antofagasta</option>
+      <option value="Reebok Mall Patio Peñuelas">Reebok Mall Patio Peñuelas</option>
+      <option value="Reebok Mall Plaza Florida Center">Reebok Mall Plaza Florida Center</option>
+      <option value="Reebok Mall Plaza Norte">Reebok Mall Plaza Norte</option>
+    </select>
+    <span class="message" style="display: none;">Por favor, selecciona una tienda.</span>
+  </div>
+
+  <div class="field">
+    <label for="input-serial">N° Boleta*</label>
+    <input
+      id="input-serial"
+      type="text"
+      name="input-serial"
+      autocomplete="off"
+      pattern="^[0-9]+"
+      placeholder="00000001"
+      required
+    />
+    <small class="message">Mensaje de error</small>
+  </div>
+
+  <div class="field">
+    <label for="input-legal">
+      <input type="checkbox" id="input-legal" name="input-legal" required />
+      Acepto los términos y condiciones.
+      <span class="checkmark"></span>
+    </label>
+    <small class="message">Debes aceptar los términos y condiciones.</small>
+  </div>
+
+  <div class="foot">
+    <div id="input-foto-file"
+      class="mt-2 flex justify-center rounded-2xl border border-solid border-[#0a223e] px-6 py-10"
+    >
+      <div class="text-center">
+        <label for="input-foto" class="cursor-pointer">
+          <svg id="input-foto-check" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16.0303 10.0303C16.3232 9.73744 16.3232 9.26256 16.0303 8.96967C15.7374 8.67678 15.2626 8.67678 14.9697 8.96967L10.5 13.4393L9.03033 11.9697C8.73744 11.6768 8.26256 11.6768 7.96967 11.9697C7.67678 12.2626 7.67678 12.7374 7.96967 13.0303L9.96967 15.0303C10.2626 15.3232 10.7374 15.3232 11.0303 15.0303L16.0303 10.0303Z" fill="#1C274C"/>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 1.25C6.06294 1.25 1.25 6.06294 1.25 12C1.25 17.9371 6.06294 22.75 12 22.75C17.9371 22.75 22.75 17.9371 22.75 12C22.75 6.06294 17.9371 1.25 12 1.25ZM2.75 12C2.75 6.89137 6.89137 2.75 12 2.75C17.1086 2.75 21.25 6.89137 21.25 12C21.25 17.1086 17.1086 21.25 12 21.25C6.89137 21.25 2.75 17.1086 2.75 12Z" fill="#1C274C"/>
+            </svg>
+          <svg
+            class="active" id="input-foto-camera"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 94.66 107.08"
+            class="h-16 w-24 aspec-video object-cover"
+          >
+            <g id="_x30_4_-_FORMULARIO">
+              <g>
+                <text class="cls-1" transform="translate(9.17 87.97)"
+                  ><tspan class="cls-7" x="0" y="0">F</tspan><tspan
+                    class="cls-6"
+                    x="9.08"
+                    y="0">OT</tspan
+                  ><tspan class="cls-5" x="33.01" y="0">O </tspan><tspan
+                    class="cls-3"
+                    x="50.9"
+                    y="0">D</tspan
+                  ><tspan class="cls-9" x="64.87" y="0">E</tspan><tspan
+                    class="cls-9"
+                    x="-9.17"
+                    y="15.2"
+                    >TU
+                  </tspan><tspan class="cls-4" x="16.8" y="15.2">B</tspan><tspan
+                    class="cls-3"
+                    x="28.81"
+                    y="15.2">O</tspan
+                  ><tspan class="cls-9" x="43.6" y="15.2">L</tspan><tspan
+                    class="cls-4"
+                    x="51.76"
+                    y="15.2">E</tspan
+                  ><tspan class="cls-8" x="62.47" y="15.2">T</tspan><tspan
+                    class="cls-9"
+                    x="70.71"
+                    y="15.2">A</tspan
+                  ></text
+                >
+                <path
+                  class="cls-2"
+                  d="M78.25,15.46h-13.18l-2.59-10.32C61.73,2.12,59.02,0,55.91,0h-17.16c-3.11,0-5.82,2.12-6.57,5.14l-2.59,10.32h-13.18c-3.73.02-6.74,3.04-6.76,6.76v38.65c.02,3.73,3.04,6.74,6.76,6.76h61.83c3.73-.02,6.74-3.04,6.76-6.76V22.22c-.02-3.73-3.04-6.74-6.76-6.76ZM37.82,6.53c.12-.42.49-.72.93-.73h17.16c.44.02.81.31.93.73l2.09,8.93h-23.19l2.09-8.93ZM79.21,60.87c0,.53-.43.97-.97.97H16.41c-.53,0-.97-.43-.97-.97V22.22c0-.53.43-.97.97-.97h61.83c.53,0,.97.43.97.97v38.65ZM47.33,27.05c-8,0-14.49,6.49-14.49,14.49s6.49,14.49,14.49,14.49,14.49-6.49,14.49-14.49-6.49-14.49-14.49-14.49ZM47.33,50.24c-4.8,0-8.7-3.89-8.7-8.7s3.89-8.7,8.7-8.7,8.7,3.89,8.7,8.7-3.89,8.7-8.7,8.7h0Z"
+                ></path>
+              </g>
+            </g>
+          </svg>
+          <input
+            id="input-foto"
+            name="input-foto"
+            type="file"
+            accept=".png, .jpg, .jpeg"
+            class="sr-only"
+            required
+          />
+        </label>
+      </div>
+    </div>
+
+    <button
+      type="submit"
+      class="rounded-2xl cursor-pointer bg-[#002340] px-16 my-4 lg:my-0 text-[1.5em] lg:text-[2.5em] font-bold text-[#d8d8d9] shadow-sm hover:bg-[#002340] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#002340]"
+      >ENVIAR</button
+    >
+  </div>
+
+  <div class="w-full container">
+    <p class="w-15 text-center">
+      <a class="text-center bbll" href="/docs/BASES_DE_CONCURSO.pdf" target="_blank">Ver bases legales <span class="underline font-bold">aquí</span>.</a>
+    </p>
+  </div>
+</form>
+
+<style>
+  .form-data {
+    width: 100%;
+    max-width: 820px;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--gap-medium);
+  }
+
+  .form-data .field {
+    flex: 1 1 calc(50% - var(--gap-small));
+    display: flex;
+    flex-direction: column;
+
+    position: relative;
+    z-index: var(--base-layer);
+  }
+
+  .form-data .field:has(textarea) {
+    flex: 1 1 100%;
+  }
+
+  .form-data .field label {
+    width: max-content;
+    padding: 0 0.3rem;
+    border-radius: var(--border-radius);
+    background-color: var(--color-background);
+    color: var(--color-primary);
+
+    font-size: 0.8rem;
+
+    position: absolute;
+    top: calc(-0.8rem / 2);
+    left: 0.3rem;
+    z-index: 1;
+  }
+
+  .form-data .field input,
+  .form-data .field textarea,
+  .form-data .field select,
+  .form-data .foot #input-foto-file {
+    display: inline-block;
+    width: 100%;
+    padding: 0.7rem 0.5rem;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--border-radius);
+    color: var(--color-primary);
+  }
+
+  .form-data .field input.invalid,
+  .form-data .field textarea.invalid,
+  .form-data .field select.invalid,
+  .form-data .foot #input-foto-file.invalid {
+    border: 1px solid var(--color-error);
+  }
+
+  .form-data .field input.valid,
+  .form-data .field textarea.valid,
+  .form-data .field select.valid,
+  .form-data .foot #input-foto-file.valid {
+    border: 1px solid var(--color-success);
+  }
+
+  .form-data .field:has(input[type="checkbox"]) {
+    flex: 1 1 100%;
+  }
+
+  .form-data .field:has(input[type="checkbox"]) label {
+    display: block;
+    position: relative;
+    padding-left: 35px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+
+  .form-data .field:has(input[type="checkbox"]) label input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+  }
+
+  .form-data .field:has(input[type="checkbox"]) label .checkmark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 20px;
+    width: 20px;
+    border: 1px solid #012742;
+    border-radius: 5px;
+  }
+
+  .form-data .field:has(input[type="checkbox"]) label:hover input ~ .checkmark {
+    background-color: #ccc;
+  }
+
+  .form-data
+    .field:has(input[type="checkbox"])
+    label
+    input:checked
+    ~ .checkmark {
+    background-color: #012742;
+  }
+
+  .form-data .field:has(input[type="checkbox"]) label .checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+  }
+
+  .form-data
+    .field:has(input[type="checkbox"])
+    label
+    input:checked
+    ~ .checkmark:after {
+    display: block;
+  }
+
+  .form-data .field:has(input[type="checkbox"]) label .checkmark:after {
+    left: 7px;
+    top: 4px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 3px 3px 0;
+    -webkit-transform: rotate(45deg);
+    -ms-transform: rotate(45deg);
+    transform: rotate(45deg);
+  }
+
+  .form-data .field small {
+    display: none;
+    opacity: o;
+    margin-top: 0.3rem;
+    font-size: 0.8rem;
+    color: var(--color-error);
+  }
+
+  .form-data .field small.active {
+    display: block;
+    opacity: 1;
+  }
+
+  .form-data .foot {
+    width: 100%;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: var(--gap-large);
+  }
+
+  .form-data .foot .field {
+    flex: 1 1 50%;
+    border: 1px solid #666666;
+    padding: 1rem 0.5rem;
+  }
+
+  .form-data .foot #input-foto-file {
+    width: 100%;
+    max-width: 150px;
+  }
+
+  .form-data .foot svg {
+    display: none;
+    width: 100px;
+    padding: .5rem;
+    max-width: 100%;
+    fill: var(--color-primary);
+    margin: 0 auto;
+    opacity: 0;
+  }
+
+  .form-data .foot svg.active {
+    display: inline-block;
+    opacity: 1;
+  }
+
+  .form-data .bbll {
+    color: var(--color-primary);
+  }
+
+  @media only screen and (max-width: 768px) {
+    .form-data {
+      flex-direction: column;
+    }
+
+    .form-data .field {
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+    // Función para validar RUT chileno
+const validateRUT = (rut: string): boolean => {
+    const [number, verifier] = rut.split('-');
+    const sum = number.split('').reverse().reduce((acc, digit, index) => {
+        const factor = (index % 6) + 2;
+        return acc + parseInt(digit) * factor;
+    }, 0);
+    const calculatedVerifier = (11 - (sum % 11)) % 11;
+    return (calculatedVerifier === 10 && verifier.toLowerCase() === 'k') || (calculatedVerifier.toString() === verifier);
+};
+
+// Función para mostrar mensajes de error
+const showMessage = (input: HTMLInputElement, message: string) => {
+    const small = input.nextElementSibling as HTMLElement;
+    small.textContent = message;
+    small.style.color = 'red';
+};
+
+// Función para ocultar mensajes de error
+const hideMessage = (input: HTMLInputElement) => {
+    const small = input.nextElementSibling as HTMLElement;
+    small.textContent = '';
+};
+
+// Función para validar archivo
+const validateFileType = (input: HTMLInputElement): boolean => {
+    const allowedExtensions = /(\.jpg|\.jpeg|\.png)$/i;
+    return allowedExtensions.test(input.value);
+};
+
+// Añadir eventos a los inputs
+const addValidationEvents = () => {
+    const inputs = document.querySelectorAll<HTMLInputElement>('input[type="text"], input[type="file"], input[type="checkbox"], select');
+    
+    inputs.forEach(input => {
+        input.addEventListener('focus', () => {
+            hideMessage(input);
+            input.classList.remove('valid', 'invalid');
+        });
+
+        if (input.id === 'input-foto') {
+          input.addEventListener('change', () => {
+              if (input instanceof HTMLInputElement && input.type === 'file') { // Verificación de input tipo file
+                  const isValid = input.files && input.files.length > 0; // Asegura que un archivo esté adjunto
+                  document.getElementById('input-foto-file')?.classList.toggle('valid', !!isValid);
+                  document.getElementById('input-foto-file')?.classList.toggle('invalid', !isValid);
+                  document.getElementById('input-foto-camera')?.classList.toggle('active', !isValid);
+                  document.getElementById('input-foto-check')?.classList.toggle('active', !!isValid);
+                  isValid ? hideMessage(input) : showMessage(input, 'Debes adjuntar un archivo.');
+              }
+          });
+        }
+
+        // Validación general para inputs de texto, archivos, y select
+        if (input.tagName === 'SELECT' && input.id === 'input-tienda') {
+          input.addEventListener('change', () => {
+            if (input instanceof HTMLSelectElement) { // Verificación del tipo select
+                const isValid = input.value !== '';
+                input.classList.toggle('valid', isValid);
+                input.classList.toggle('invalid', !isValid);
+                isValid ? hideMessage(input) : showMessage(input, 'Debes seleccionar una opción.');
+            }
+          });
+        } else {
+          input.addEventListener('keyup', () => {
+              if (input.id === 'input-rut') {
+                  const isValid = validateRUT(input.value);
+                  input.classList.toggle('valid', isValid);
+                  input.classList.toggle('invalid', !isValid);
+                  isValid ? hideMessage(input) : showMessage(input, 'RUT inválido. Ejemplo: 12345678-K');
+              } else if (input.id === 'input-telefono') {
+                  const isValid = /^(\+?56)?(\s?)(0?9)(\s?)[98765432]\d{7}$/.test(input.value);
+                  input.classList.toggle('valid', isValid);
+                  input.classList.toggle('invalid', !isValid);
+                  isValid ? hideMessage(input) : showMessage(input, 'Teléfono inválido. Ejemplo: 56999999999');
+              } else if (input.id === 'input-email') {
+                  const isValid = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$/.test(input.value);
+                  input.classList.toggle('valid', isValid);
+                  input.classList.toggle('invalid', !isValid);
+                  isValid ? hideMessage(input) : showMessage(input, 'Email inválido.');
+              } else if (input.id === 'input-total' || input.id === 'input-serial') {
+                  const isValid = /^[0-9]+$/.test(input.value);
+                  input.classList.toggle('valid', isValid);
+                  input.classList.toggle('invalid', !isValid);
+                  isValid ? hideMessage(input) : showMessage(input, 'Este campo debe ser un número.');
+              } else if (input.id === 'input-foto') {
+                  const isValid = validateFileType(input);
+                  input.classList.toggle('valid', isValid);
+                  input.classList.toggle('invalid', !isValid);
+                  isValid ? hideMessage(input) : showMessage(input, 'Archivo inválido. Solo se permiten JPG y PNG.');
+              } else if (input.id === 'input-tienda') {
+                  const isValid = validateFileType(input);
+                  input.classList.toggle('valid', isValid);
+                  input.classList.toggle('invalid', !isValid);
+                  isValid ? hideMessage(input) : showMessage(input, 'Debes seleccionar una opcion.');
+              }
+          });
+        }
+    });
+};
+
+// Validar checkbox de términos y condiciones
+const validateLegalCheckbox = () => {
+    const checkbox = document.getElementById('input-legal') as HTMLInputElement;
+    const message = checkbox.nextElementSibling as HTMLElement;
+
+    checkbox.addEventListener('change', () => {
+        if (!checkbox.checked) {
+            message.textContent = 'Debes aceptar los términos y condiciones.';
+            message.style.color = 'red';
+        } else {
+            message.textContent = '';
+        }
+    });
+};
+
+// Iniciar validaciones
+const initValidation = () => {
+    addValidationEvents();
+    validateLegalCheckbox();
+};
+
+// Ejecutar validaciones al cargar la página
+window.onload = initValidation;
+</script>

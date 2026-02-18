@@ -1,0 +1,17 @@
+---
+interface Props {
+    height: string;
+}
+
+const {height} = Astro.props;
+---
+
+<div class="separator">
+    &nbsp;
+</div>
+
+<style define:vars={{height}}>
+    .separator {
+        height: var(--height);
+    }
+</style>

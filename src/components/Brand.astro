@@ -1,0 +1,32 @@
+---
+interface Props {
+    src: string;
+    href: string;
+    width?: number;
+    height?: number;
+    clase?: string; // clase: white |
+}
+const {src, href, width = 100, height = 100, clase} = Astro.props;
+
+import { Image } from 'astro:assets';
+---
+
+<div class:list={['brand', clase]}>
+    <a href={href} class="link">
+        <Image class="logo" src={src} width={width} height={height} alt="Logotipo" />
+    </a>
+</div>
+
+<style>
+    .brand {
+        width: auto;   
+    }
+
+    .brand .link {
+        display: inline-block;
+    }
+
+    .brand.white .link .logo {
+        filter: brightness(100);
+    }
+</style>

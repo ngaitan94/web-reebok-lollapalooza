@@ -1,0 +1,27 @@
+---
+const { icons } = Astro.props;
+---
+
+<div class="rrss">
+    {
+    icons.map((icon: any) => (
+        <a class="link" href={icon.link}>
+            <img src={icon.icon} alt={icon.name} />
+        </a>
+    ))
+    }
+</div>
+
+<style>
+    .rrss {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--gap-large);
+    }
+
+    .rrss .link {
+        width: 3rem;
+    }
+</style>

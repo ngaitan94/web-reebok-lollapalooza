@@ -1,0 +1,29 @@
+---
+import SocialBar from '../components/SocialBar.astro';
+
+const iconList = [
+    { name: 'Instagram', icon: '/assets/svg/icon_ig.svg', link: 'https://www.instagram.com/reebokchile/' },
+    { name: 'Youtube', icon: '/assets/svg/icon_yt.svg', link: 'https://www.youtube.com/channel/UC0gcFrwAQ8CtzP_NSFIZtiw' },
+];
+---
+
+<footer class="footer">
+    <div class="wrapper main-wrapper">
+        <SocialBar icons={iconList}/>
+    </div>
+</footer>
+
+<style>
+    .footer {
+        width: 100%;
+        padding: 4rem 0;
+        background-color: var(--color-primary);
+    }
+
+    .footer .wrapper {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+    }
+</style>

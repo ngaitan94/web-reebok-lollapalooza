@@ -1,0 +1,46 @@
+---
+import Heading from "../components/Heading.astro";
+import ContactForm from "../components/ContactForm.astro";
+---
+
+<section class="contactForm" id="participa">
+    <img id="deco-grey" src="/assets/deco_grey.webp" alt="Decoracion" />
+
+    <div class="wrapper main-wrapper">
+        <Heading title="ingresa tus" byline="clásicos datos" />
+        <ContactForm />
+    </div>
+</section>
+
+<style>
+    .contactForm {
+        width: 100%;
+
+        position: relative;
+    }
+
+    .contactForm #deco-grey {
+        width: 100%;
+        max-width: 500px;
+        position: absolute;
+        top: 0%;
+        right: 0;
+        z-index: -1;
+    }
+
+    .contactForm .wrapper {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: var(--gap-small);
+    }
+
+    @media only screen and (max-width: 768px) {
+        .contactForm #deco-grey {
+            width: 50%;
+            top: 50%;
+        }
+    }
+</style>

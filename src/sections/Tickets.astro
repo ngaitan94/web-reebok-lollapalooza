@@ -1,0 +1,95 @@
+---
+
+---
+
+<section class="tickets" id="entradas">
+    <div class="wrapper main-wrapper">
+        <div class="column">
+            <h3>
+                Únete a la competencia para ganar uno de los
+                <span>10 pases diarios</span>
+            </h3>
+
+            <img class="w-full" src="/assets/img_claim.webp" alt="No es un sorteo, no es un concurso, no es suerte, solo depende de ti.">
+            <img class="w-4/6" src="/assets/lolla_logo.svg" alt="Logo Lollapalooza">
+        </div>     
+        
+        <div class="column no-mobile">
+            <img class="w-full" src="/assets/img_girl.webp" alt="Mujer y decoraciones de fondo">
+        </div>  
+    </div>
+
+    <img id="deco-left" src="/assets/deco_left.webp" alt="Decoracion">
+</section>
+
+<style>
+    .tickets {
+        width: 100%;
+
+        position: relative;
+    }
+
+    .tickets .wrapper {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--gap-large);
+    }
+
+    .tickets .wrapper .column {
+        flex: 1 1 calc(50% - var(--gap-large));
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: var(--gap-large);
+    }
+
+    .tickets .wrapper .column h3 {
+        width: 100%;
+        font-size: 1.5rem;
+        line-height: 1;
+        color: var(--color-primary);
+        text-align: center;
+        font-weight: 300;
+        text-transform: uppercase;
+    }
+
+    .tickets .wrapper .column h3 span {
+        margin-top: .5rem;
+        width: 100%;
+        font-size: 4rem;
+        font-weight: 600;
+        color: var(--color-primary);
+        text-align: center;
+        display: block;
+    }
+
+    .tickets #deco-left {
+        width: 60px;
+        position: absolute;
+        top: 85%;
+        left: 0;
+        z-index: -1;
+    }
+
+    @media only screen and (max-width: 768px) {
+        .tickets .wrapper {
+            flex-direction: column;
+        }
+
+        .tickets .wrapper .column h3 {
+            font-size: 1.2rem;
+        }
+
+        .tickets .wrapper .column h3 span {
+            font-size: 2.5rem;
+        }
+
+        .tickets #deco-left {
+            width: 40px;
+        }
+    }
+</style>

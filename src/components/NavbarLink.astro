@@ -1,0 +1,79 @@
+---
+interface Props {
+    href: string;
+    label: string;
+}
+
+const {href, label} = Astro.props;
+---
+
+<li class="item">
+    <a href={href} class="link">
+        {label}
+    </a>
+</li>
+
+<style>
+    .item {
+
+    }
+
+    .item .link {
+        width: 15ch;
+        font-size: 1rem;
+        font-weight: normal;
+        padding: .5rem;
+        color: var(--color-primary);
+        transition: var(--transition);
+        border-radius: var(--border-radius);
+        display: inline-block;
+        text-align: center;
+    }
+
+    .item .link.active {
+        color: var(--color-primary);
+    }
+
+    .item .link:hover {
+        background-color: var(--color-light-grey);
+        color: var(--color-primary);
+    }
+
+    @media only screen and (max-width: 768px) {
+        .item .link {
+            font-size: 1.5rem;
+            color: var(--color-light-grey);
+        }
+
+        .item .link.active {
+            color: var(--color-light-grey);
+        }
+
+        .item .link:hover {
+            background-color: var(--color-light-grey);
+            color: var(--color-primary);
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const links = document.querySelectorAll('.link');
+        const umbral = 50;
+
+        function changeColorLink() {
+            if (window.scrollY > umbral) {
+                links.forEach(link => {
+                    link.classList.add('active');
+                })
+            } else {
+                links.forEach(link => {
+                    link.classList.remove('active');
+                })
+            }
+        }
+
+        // Agrega el evento de desplazamiento
+        window.addEventListener('scroll', changeColorLink);
+    })
+</script>

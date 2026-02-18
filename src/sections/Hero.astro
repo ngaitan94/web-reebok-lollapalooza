@@ -1,0 +1,19 @@
+---
+// Importa el componente HeroSlider
+import HeroSlider from '../components/HeroSlider.astro';
+import Separator from '../components/Separator.astro';
+
+// Importa la data de sliders
+import herosliders from '../data/herosliders.json';
+---
+
+<section class="hero" id="inicio">
+    <HeroSlider slides={herosliders} />
+    <Separator height='5em' />
+</section>
+
+<style>
+    .hero {
+        width: 100%;
+    }
+</style>

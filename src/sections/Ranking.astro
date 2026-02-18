@@ -1,0 +1,61 @@
+---
+import Heading from "../components/Heading.astro";
+import RankingList from "../components/RankingList.astro";
+import Separator from "../components/Separator.astro";
+---
+
+<section class="ranking">
+    <div class="wrapper main-wrapper">
+        <Heading title="Ellos van a corear a su" byline="artista favorito hasta el momento…" />
+        <p class="byline">Este ranking considera a las 10 personas que van ganando la competencia</p>
+        <RankingList />
+        <Separator height='6em' />
+        <p class="byline nm">Se validarán las boletas al momento del cierre del concurso.</p>
+        <p class="byline">Las boletas no válidas, serán eliminadas y no serán consideradas como monto acumulado.</p>
+    </div>
+
+    <img class="w-full" id="deco-line" src="/assets/deco_grey-line.webp" alt="Decoracion">
+</section>
+
+<style>
+    .ranking {
+        width: 100%;
+        position: relative;
+    }
+
+    .ranking .wrapper {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .ranking .wrapper .byline {
+        font-size: 1.2rem;
+        text-align: center;
+        margin-bottom: 3rem;
+        color: var(--color-primary);
+    }
+
+    .ranking .wrapper .byline.nm {
+        margin-bottom: 0;
+        color: var(--color-primary);
+    }
+
+    .ranking #deco-line {
+        width: 30%;
+        position: absolute;
+        top: 0;
+        left: 10%;
+        z-index: -1;
+    }
+
+    @media only screen and (max-width: 768px) {
+        .ranking #deco-line {
+            width: 80%;
+            top: 25%;
+            left: 5%;
+        }
+    }
+</style>
